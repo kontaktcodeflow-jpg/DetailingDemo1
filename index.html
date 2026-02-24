@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twoja Firma — Auto Detailing (demo)</title>
+  <meta name="description" content="Demo strony pod portfolio: premium studio auto detailingu. Korekta lakieru, ceramika, PPF, detailing wnętrza." />
+  <meta name="theme-color" content="#0b0c10" />
+
+  <!-- Tailwind (demo, bez builda) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Manrope", "ui-sans-serif", "system-ui"] },
+          boxShadow: { soft: "0 12px 50px rgba(0,0,0,.45)" }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .grid-bg{
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0);
+      background-size: 26px 26px;
+    }
+    ::-webkit-scrollbar{ width: 10px; }
+    ::-webkit-scrollbar-thumb{ background: rgba(255,255,255,.12); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover{ background: rgba(255,255,255,.18); }
+
+    .hero-glow{
+      text-shadow: 0 18px 60px rgba(0,0,0,.65);
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+      outline: 2px solid rgba(245, 158, 11, .75);
+      outline-offset: 3px;
+      border-radius: 16px;
+    }
+
+    body { overflow-x: hidden; }
+  </style>
+</head>
+
+<body class="bg-neutral-950 text-neutral-100 font-sans selection:bg-white/10 selection:text-white">
+
+  <!-- Pasek "demo" -->
+  <div class="bg-neutral-950/90 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <p class="text-xs text-neutral-300">
+        <span class="inline-flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Demo strony do portfolio — przykład dla klienta
+        </span>
+      </p>
+      <p class="text-xs text-neutral-400 hidden sm:block">
+        Premium design • sekcje pod konwersję • szybka nawigacja
+      </p>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 bg-neutral-950/70 backdrop-blur border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/10 grid place-items-center shadow-soft">
+          <span class="text-sm font-extrabold">TF</span>
+        </div>
+        <div class="leading-tight">
+          <p class="font-extrabold tracking-tight">Twoja Firma</p>
+          <p class="text-xs text-neutral-400">Auto Detailing • Studio premium</p>
+        </div>
+      </a>
+
+      <!-- Desktop menu -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-neutral-200">
+        <a class="hover:text-white" href="#o-nas">O nas</a>
+        <a class="hover:text-white" href="#oferta">Oferta</a>
+        <a class="hover:text-white" href="#realizacje">Realizacje</a>
+        <a class="hover:text-white" href="#kontakt">Kontakt</a>
+      </nav>
+
+      <!-- Desktop contact -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="tel:123456789" class="text-sm text-neutral-200 hover:text-white">
+          <span class="text-neutral-400">Masz pytania?</span> Zadzwoń: <span class="font-semibold">123 456 789</span>
+        </a>
+        <a href="#kontakt"
+           class="inline-flex items-center justify-center px-4 py-2 rounded-2xl bg-amber-400 text-neutral-950 font-semibold hover:bg-amber-300 transition">
+          Darmowa wycena
+        </a>
+      </div>
+
+      <!-- Mobile menu btn -->
+      <button id="menuBtn"
+              class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/10 border border-white/10"
+              aria-label="Otwórz menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10 bg-neutral-950">
+      <div class="max-w-6xl mx-auto px-4 py-3 grid gap-2 text-sm text-neutral-200">
+        <a class="py-2 hover:text-white" href="#o-nas">O nas</a>
+        <a class="py-2 hover:text-white" href="#oferta">Oferta</a>
+        <a class="py-2 hover:text-white" href="#realizacje">Realizacje</a>
+        <a class="py-2 hover:text-white" href="#kontakt">Kontakt</a>
+        <a class="mt-2 inline-flex items-center justify-center px-4 py-2 rounded-2xl bg-amber-400 text-neutral-950 font-semibold"
+           href="#kontakt">
+          Darmowa wycena
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO VIDEO -->
+  <section id="top" class="relative h-[92vh] min-h-[620px] w-full overflow-hidden">
+    <!-- Video -->
+    <video
+      class="absolute inset-0 h-full w-full object-cover"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=70"
+    >
+      <!-- wrzuć wideo do /assets -->
+      <source src="assets/hero.webm" type="video/webm" />
+      <source src="assets/hero.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Overlays -->
+    <div class="absolute inset-0 bg-neutral-950/55"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/40 via-neutral-950/10 to-neutral-950"></div>
+    <div class="absolute inset-0 grid-bg opacity-50"></div>
+
+    <!-- Center content -->
+    <div class="relative z-10 h-full">
+      <div class="max-w-6xl mx-auto px-4 h-full flex items-center justify-center">
+        <div class="text-center">
+          <h1 class="hero-glow text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight italic">
+            Auto Detailing
+          </h1>
+
+          <p class="mt-4 text-base sm:text-lg text-neutral-100/90 max-w-2xl mx-auto">
+            Korekta lakieru, ceramika, PPF i detailing wnętrza — premium podejście do każdego auta.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="#oferta"
+               class="inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-amber-400 text-neutral-950 font-semibold hover:bg-amber-300 transition">
+              Sprawdź ofertę
+            </a>
+            <a href="#kontakt"
+               class="inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-white/10 border border-white/15 text-white font-semibold hover:bg-white/15 transition">
+              Umów termin
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <a href="#o-nas"
+       class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-xs text-neutral-100/80 hover:text-white">
+      przewiń ↓
+    </a>
+  </section>
+
+  <!-- Divider -->
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="h-px bg-white/10"></div>
+  </div>
+
+  <!-- O NAS -->
+  <section id="o-nas" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5">
+        <p class="text-xs text-neutral-400 tracking-wider uppercase">O nas</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">
+          Wiemy wszystko o detailingu
+        </h2>
+        <p class="mt-3 text-neutral-300">
+          To demo pokazowe dla klientów. W realnej realizacji podstawiamy realne zdjęcia warsztatu,
+          listę pakietów i konkretne CTA. Styl: szybki, premium, czytelny.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+          <p class="font-semibold">Szybko</p>
+          <p class="text-sm text-neutral-300 mt-2">Terminy, jasny proces, kontakt bez przeciągania.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+          <p class="font-semibold">Premium</p>
+          <p class="text-sm text-neutral-300 mt-2">Top produkty, bezpieczne procedury, kontrola jakości.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+          <p class="font-semibold">Profesjonalizm</p>
+          <p class="text-sm text-neutral-300 mt-2">Detale, precyzja i czyste stanowisko pracy.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+          <p class="font-semibold">Efekt wizualny</p>
+          <p class="text-sm text-neutral-300 mt-2">Połysk, głębia, zabezpieczenie na dłużej.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section id="oferta" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <p class="text-xs text-neutral-400 tracking-wider uppercase">Nasza oferta</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">
+          Usługi spersonalizowane do Twoich potrzeb
+        </h2>
+        <p class="mt-3 text-neutral-300 max-w-2xl">
+          Pakiety i usługi przykładowe (demo). W praktyce można dodać ceny “od” albo w ogóle je ukryć.
+        </p>
+      </div>
+
+      <a href="#kontakt"
+         class="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-white text-neutral-950 font-semibold hover:bg-neutral-200 transition">
+        Skonfiguruj usługę
+      </a>
+    </div>
+
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="p-6 rounded-[26px] bg-white/5 border border-white/10 hover:bg-white/7 transition">
+        <p class="font-semibold text-lg">Powłoki ceramiczne</p>
+        <p class="text-sm text-neutral-300 mt-2">Ochrona lakieru, połysk i łatwiejsze mycie.</p>
+        <ul class="mt-4 text-sm text-neutral-300 list-disc pl-5 space-y-1">
+          <li>hydrofobowość</li>
+          <li>ochrona UV</li>
+          <li>głębia koloru</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-[26px] bg-white/5 border border-white/10 hover:bg-white/7 transition">
+        <p class="font-semibold text-lg">Folie ochronne PPF</p>
+        <p class="text-sm text-neutral-300 mt-2">Ochrona przed odpryskami i mikrorysami.</p>
+        <ul class="mt-4 text-sm text-neutral-300 list-disc pl-5 space-y-1">
+          <li>front / elementy</li>
+          <li>samoregeneracja</li>
+          <li>wysoka przejrzystość</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-[26px] bg-white/5 border border-white/10 hover:bg-white/7 transition">
+        <p class="font-semibold text-lg">Korekta lakieru</p>
+        <p class="text-sm text-neutral-300 mt-2">Redukcja rys i przywrócenie blasku.</p>
+        <ul class="mt-4 text-sm text-neutral-300 list-disc pl-5 space-y-1">
+          <li>1–3 etapowa</li>
+          <li>bezpieczne pomiary</li>
+          <li>mirror finish</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-[26px] bg-white/5 border border-white/10 hover:bg-white/7 transition">
+        <p class="font-semibold text-lg">Detailing wnętrza</p>
+        <p class="text-sm text-neutral-300 mt-2">Czyszczenie, pranie, impregnacja.</p>
+        <ul class="mt-4 text-sm text-neutral-300 list-disc pl-5 space-y-1">
+          <li>tapicerka</li>
+          <li>skóra</li>
+          <li>plastiki</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-[26px] bg-white/5 border border-white/10 hover:bg-white/7 transition">
+        <p class="font-semibold text-lg">Zabezpieczenie felg</p>
+        <p class="text-sm text-neutral-300 mt-2">Mniej brudu, łatwiejsze domywanie.</p>
+        <ul class="mt-4 text-sm text-neutral-300 list-disc pl-5 space-y-1">
+          <li>dekontaminacja</li>
+          <li>powłoka ochronna</li>
+          <li>estetyka</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-[26px] bg-white/5 border border-white/10 hover:bg-white/7 transition">
+        <p class="font-semibold text-lg">Myjnia premium</p>
+        <p class="text-sm text-neutral-300 mt-2">Bezpieczne mycie z detalami.</p>
+        <ul class="mt-4 text-sm text-neutral-300 list-disc pl-5 space-y-1">
+          <li>mycie + osuszanie</li>
+          <li>hydrowosk</li>
+          <li>dressing opon</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REALIZACJE -->
+  <section id="realizacje" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <p class="text-xs text-neutral-400 tracking-wider uppercase">Realizacje</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">Efekty, które widać</h2>
+        <p class="mt-3 text-neutral-300 max-w-2xl">
+          Podmieniamy zdjęcia na zdjęcia klientów przed i po
+        </p>
+      </div>
+      <a href="#kontakt" class="text-sm font-semibold hover:underline">Chcę podobny efekt →</a>
+    </div>
+
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="rounded-[26px] overflow-hidden border border-white/10 bg-white/5">
+        <img class="w-full h-56 object-cover"
+             src="https://images.unsplash.com/photo-1518306721680-7a8f1a0a3c1e?auto=format&fit=crop&w=1200&q=70"
+             alt="Realizacja 1 (demo)" />
+        <div class="p-4">
+          <p class="font-semibold">Korekta + ceramika</p>
+          <p class="text-sm text-neutral-300 mt-1">Głębia koloru i ochrona.</p>
+        </div>
+      </div>
+
+      <div class="rounded-[26px] overflow-hidden border border-white/10 bg-white/5">
+        <img class="w-full h-56 object-cover"
+             src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=70"
+             alt="Realizacja 2 (demo)" />
+        <div class="p-4">
+          <p class="font-semibold">Wnętrze premium</p>
+          <p class="text-sm text-neutral-300 mt-1">Czystość i świeżość.</p>
+        </div>
+      </div>
+
+      <div class="rounded-[26px] overflow-hidden border border-white/10 bg-white/5">
+        <img class="w-full h-56 object-cover"
+             src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1200&q=70"
+             alt="Realizacja 3 (demo)" />
+        <div class="p-4">
+          <p class="font-semibold">PPF — ochrona przodu</p>
+          <p class="text-sm text-neutral-300 mt-1">Odpryski pod kontrolą.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-6xl mx-auto px-4 py-14">
+    <p class="text-xs text-neutral-400 tracking-wider uppercase">FAQ</p>
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">Najczęstsze pytania</h2>
+
+    <div class="mt-8 grid lg:grid-cols-2 gap-4">
+      <details class="p-6 rounded-[26px] bg-white/5 border border-white/10">
+        <summary class="cursor-pointer font-semibold">Czy wideo w tle działa na telefonach?</summary>
+        <p class="mt-3 text-sm text-neutral-300">
+          Tak, jeśli wideo jest <b>muted</b> i ma <b>playsinline</b> (tutaj jest). Gdyby autoplay nie zadziałał, pokaże się obrazek poster.
+        </p>
+      </details>
+
+      <details class="p-6 rounded-[26px] bg-white/5 border border-white/10">
+        <summary class="cursor-pointer font-semibold">Ile trwa usługa?</summary>
+        <p class="mt-3 text-sm text-neutral-300">
+          Zależnie od usługi: mycie 2–4h, wnętrze 1 dzień, korekta + ceramika 2–3 dni (przykład).
+        </p>
+      </details>
+
+      <details class="p-6 rounded-[26px] bg-white/5 border border-white/10">
+        <summary class="cursor-pointer font-semibold">Czy pokazujecie ceny?</summary>
+        <p class="mt-3 text-sm text-neutral-300">
+          W demo nie pokazujemy cen, bo to często lepiej konwertuje. Dla chętnych dodajemy “od X zł” lub pełny cennik.
+        </p>
+      </details>
+
+      <details class="p-6 rounded-[26px] bg-white/5 border border-white/10">
+        <summary class="cursor-pointer font-semibold">Czy można dodać WhatsApp / Messenger?</summary>
+        <p class="mt-3 text-sm text-neutral-300">
+          Tak — to jest prosta integracja. Dodamy stały przycisk i zdarzenia do analytics/pixela.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="max-w-6xl mx-auto px-4 pb-20">
+    <div class="rounded-[28px] bg-gradient-to-b from-white/10 to-white/5 border border-white/10 p-7 sm:p-10 shadow-soft">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <p class="text-xs text-neutral-300 tracking-wider uppercase">Kontakt</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">Umów termin lub wycenę</h2>
+          <p class="mt-3 text-neutral-300">
+            W realnej stronie podepniemy formularz do e-maila/CRM, dodamy mapę i social media.
+          </p>
+
+          <div class="mt-6 space-y-3 text-sm">
+            <div class="p-4 rounded-2xl bg-neutral-950/40 border border-white/10">
+              <p class="text-neutral-400">Telefon</p>
+              <a class="font-semibold hover:underline" href="tel:123456789">123 456 789</a>
+            </div>
+            <div class="p-4 rounded-2xl bg-neutral-950/40 border border-white/10">
+              <p class="text-neutral-400">Email</p>
+              <a class="font-semibold hover:underline" href="mailto:kontakt@twojafirma.pl">kontakt@twojafirma.pl</a>
+            </div>
+            <div class="p-4 rounded-2xl bg-neutral-950/40 border border-white/10">
+              <p class="text-neutral-400">Adres</p>
+              <p class="font-semibold">Twoje Miasto, ul. Przykładowa 12</p>
+              <p class="text-neutral-400 mt-1">Pn–Pt: 8:00–16:30</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form class="grid gap-4" onsubmit="return fakeSubmit(event)">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="grid gap-2">
+                <span class="text-sm text-neutral-300">Imię</span>
+                <input class="px-4 py-3 rounded-2xl bg-neutral-950/40 border border-white/10 outline-none focus:border-amber-400/60"
+                       type="text" name="name" placeholder="Np. Michał" required />
+              </label>
+              <label class="grid gap-2">
+                <span class="text-sm text-neutral-300">Telefon</span>
+                <input class="px-4 py-3 rounded-2xl bg-neutral-950/40 border border-white/10 outline-none focus:border-amber-400/60"
+                       type="tel" name="phone" placeholder="+48..." required />
+              </label>
+            </div>
+
+            <label class="grid gap-2">
+              <span class="text-sm text-neutral-300">Jaką usługą jesteś zainteresowany?</span>
+              <select class="px-4 py-3 rounded-2xl bg-neutral-950/40 border border-white/10 outline-none focus:border-amber-400/60"
+                      name="service" required>
+                <option value="">Wybierz…</option>
+                <option>Myjnia premium</option>
+                <option>Detailing wnętrza</option>
+                <option>Korekta lakieru</option>
+                <option>Powłoka ceramiczna</option>
+                <option>PPF</option>
+                <option>Inne / doradztwo</option>
+              </select>
+            </label>
+
+            <label class="grid gap-2">
+              <span class="text-sm text-neutral-300">Wiadomość</span>
+              <textarea class="px-4 py-3 rounded-2xl bg-neutral-950/40 border border-white/10 outline-none focus:border-amber-400/60"
+                        name="message" rows="5" placeholder="Model auta, rok, stan lakieru i czego oczekujesz…" required></textarea>
+            </label>
+
+            <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+              <button type="submit"
+                      class="inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-amber-400 text-neutral-950 font-semibold hover:bg-amber-300 transition">
+                Wyślij zapytanie (demo)
+              </button>
+              <p class="text-xs text-neutral-300/70">
+                *W demo formularz nie wysyła — w realnej stronie podepniemy e-mail / CRM / WhatsApp.
+              </p>
+            </div>
+
+            <p id="formMsg" class="text-sm text-emerald-300 hidden">Gotowe — wiadomość “demo” przyjęta.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <p class="text-xs text-neutral-400">© <span id="year"></span> Twoja Firma — Auto Detailing (demo do portfolio)</p>
+        <div class="flex gap-4 text-xs text-neutral-400">
+          <a href="#oferta" class="hover:text-white">Oferta</a>
+          <a href="#realizacje" class="hover:text-white">Realizacje</a>
+          <a href="#kontakt" class="hover:text-white">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Mobile menu
+    const btn = document.getElementById("menuBtn");
+    const menu = document.getElementById("mobileMenu");
+    btn?.addEventListener("click", () => menu.classList.toggle("hidden"));
+    menu?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.add("hidden")));
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Demo submit
+    function fakeSubmit(e) {
+      e.preventDefault();
+      const msg = document.getElementById("formMsg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 3500);
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
